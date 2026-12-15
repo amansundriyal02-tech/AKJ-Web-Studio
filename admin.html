@@ -25,7 +25,7 @@ button{border:0;border-radius:9px;padding:11px 16px;background:var(--navy);color
 <div id="loginMsg" class="status hidden"></div>
 <label>Email</label><input id="email" type="email" autocomplete="username" value="akjwebstudio@gmail.com">
 <label>Password</label><input id="password" type="password" autocomplete="current-password">
-<button id="loginBtn">Sign in</button>
+<button id="loginBtn">Sign in</button><div id="ownerSetup" class="status hidden"><b>Owner account verified by email.</b><p>One-time activation of AKJ owner access is required.</p><button class="gold" id="activateOwner">Activate owner access</button></div>
 </section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="grid"><div><h1>Dashboard</h1><p class="muted" id="welcome"></p></div><div style="text-align:right"><button class="secondary" id="refreshBtn">Refresh</button><button id="logoutBtn">Log out</button></div></div></div>
@@ -48,11 +48,12 @@ async function requireOwner(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');return false}
  const {data:{user},error}=await db.auth.getUser();
- if(error||user?.app_metadata?.akj_owner!=='true'){await db.auth.signOut();message('loginMsg','This account is not authorized as the AKJ owner. Ask the project administrator to grant the AKJ owner role.');return false}
+ if(error||user?.email?.toLowerCase()!=='akjwebstudio@gmail.com'){await db.auth.signOut();message('loginMsg','This account is not authorized.');return false} if(user?.app_metadata?.akj_owner!=='true'){ $('login').classList.remove('hidden'); $('dashboard').classList.add('hidden'); $('ownerSetup').classList.remove('hidden'); message('loginMsg','Signed in. Complete one-time owner activation below.'); return false } $('ownerSetup').classList.add('hidden');
  $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('welcome').textContent=user.email||'Signed in';await loadAll();return true
 }
 $('loginBtn').onclick=async()=>{clearMessage('loginMsg');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMsg',error.message);return}await requireOwner()};
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('activateOwner').onclick=async()=>{clearMessage('loginMsg');const {data,error}=await db.functions.invoke('akj-owner-setup',{body:{}});if(error){message('loginMsg','Owner activation failed: '+error.message+'. Check the Edge Function secrets and try again.');return}if(!data?.success){message('loginMsg',data?.error||'Owner activation did not complete.');return}await db.auth.refreshSession();message('loginMsg','Owner access activated. Reloading dashboard…');setTimeout(()=>location.reload(),800)};
 $('refreshBtn').onclick=loadAll;
 async function loadAll(){await Promise.all([loadEnquiries(),loadFounder(),loadProjects()])}
 async function loadEnquiries(){
