@@ -35,3 +35,16 @@ if (enquiryForm) {
     window.location.href = whatsappUrl;
   });
 }
+
+document.querySelectorAll('[data-package]').forEach(link => {
+  link.addEventListener('click', () => {
+    const service = document.querySelector('#enquiry-form select[name="service"]');
+    const message = document.querySelector('#enquiry-form textarea[name="message"]');
+    if (service) {
+      service.value = link.dataset.package === 'Custom Solution' ? 'Web application' : 'Business website';
+    }
+    if (message && !message.value.trim()) {
+      message.value = 'I am interested in the ' + link.dataset.package + ' package. Please share the next steps and a project-specific quote.';
+    }
+  });
+});
