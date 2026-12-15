@@ -14,11 +14,21 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 document.getElementById('enquiry-form').addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(`Website enquiry from ${data.get('name')}`);
-  const body = encodeURIComponent(
-    `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\nProject details:\n${data.get('message')}`
-  );
-  document.getElementById('form-note').textContent = 'Your email app should open with the enquiry ready to send.';
-  window.location.href = `mailto:akjwebstudio@gmail.com?subject=${subject}&body=${body}`;
-});
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const message = [
+    'Hello AKJ Web Studio, I would like to enquire about a project.',
+    '',
+    `Name: ${data.get('name')}`,
+    `Email: ${data.get('email')}`,
+    `Service: ${data.get('service')}`,
+    '',
+    'Project details:',
+    data.get('message')
+  ].join('\\n');
+  const whatsappUrl = 'https://wa.me/918395063041?text=' + encodeURIComponent(message);
+  const note = document.getElementById('form-note');
+  note.textContent = 'Opening WhatsApp with your enquiry. Please press Send in WhatsApp to submit it.';
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+});\n
