@@ -27,6 +27,9 @@ if (enquiryForm) {
       'Name: ' + data.get('name'),
       'Email: ' + data.get('email'),
       'Service: ' + data.get('service'),
+      'Business / industry: ' + (data.get('business') || 'Not specified'),
+      'Estimated budget: ' + (data.get('budget') || 'Not specified'),
+      'Preferred timeline: ' + (data.get('timeline') || 'Not specified'),
       '',
       'Project details:',
       data.get('message')
@@ -41,7 +44,7 @@ document.querySelectorAll('[data-package]').forEach(link => {
     const service = document.querySelector('#enquiry-form select[name="service"]');
     const message = document.querySelector('#enquiry-form textarea[name="message"]');
     if (service) {
-      service.value = link.dataset.package === 'Custom Solution' ? 'Web application' : 'Business website';
+      service.value = link.dataset.package === 'Custom Solution' ? 'Web application' : (link.dataset.package.toLowerCase().includes('support') || link.dataset.package.toLowerCase().includes('care') ? 'Maintenance & support' : 'Business website');
     }
     if (message && !message.value.trim()) {
       message.value = 'I am interested in the ' + link.dataset.package + ' package. Please share the next steps and a project-specific quote.';
