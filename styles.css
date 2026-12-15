@@ -16,3 +16,6 @@
 /* Real project website screenshots */
 .project-shot{display:block;height:300px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#101e2c;position:relative}.project-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .35s ease}.project-shot:hover img{transform:scale(1.025)}
 @media(max-width:650px){.project-shot{height:230px}}
+
+/* Portfolio project domain labels */
+.project-domain{display:inline-flex;align-items:center;gap:9px;margin-top:13px;color:var(--gold2);font-size:11px;font-weight:600;letter-spacing:.035em;border-bottom:1px solid rgba(216,180,106,.35);padding-bottom:4px}.project-domain span{font-size:10px;color:var(--gold)}.project-domain:hover{color:#fff}.project-domain-pending{border-bottom:0;color:#c4ccd3}.project-domain-pending span{font-size:8px;letter-spacing:.12em;border:1px solid var(--line);border-radius:20px;padding:3px 7px;color:var(--gold2)}
