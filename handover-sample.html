@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sample website project handover document by AKJ Web Studio.">
+<title>Sample Project Handover | AKJ Web Studio</title>
+<style>
+:root{--navy:#142b45;--gold:#c69a45;--green:#2f6b57;--ink:#263442;--muted:#526171;--line:#d7e0e6;--light:#f2f5f7}
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:var(--ink);font:15px/1.6 Arial,sans-serif}
+.top{max-width:900px;margin:24px auto 12px;padding:0 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:1px;color:var(--navy)}.brand span{color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:5px;padding:11px 16px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;cursor:pointer}.btn.gold{background:var(--gold);color:#17283a}
+main{max-width:900px;margin:0 auto 32px;background:#fff;padding:42px 52px;box-shadow:0 8px 32px #142b4514}
+h1{color:var(--navy);font-size:30px;line-height:1.15;margin:8px 0;text-align:center}h2{color:var(--navy);font-size:19px;margin:26px 0 9px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.sub{text-align:center;color:var(--muted);margin:0 0 28px}.eyebrow{text-align:center;color:var(--green);font-weight:800;letter-spacing:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--navy);color:white}td:first-child{background:var(--light);font-weight:700;width:29%}
+.note{background:#fff7e8;border-left:4px solid var(--gold);padding:12px 15px;margin:14px 0}.muted{color:var(--muted);font-size:13px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}.sign div{border:1px solid var(--line);padding:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding-top:24px;margin-top:32px;border-top:1px solid var(--line)}
+@media(max-width:620px){main{padding:26px 18px;margin:0 10px 20px}.top{align-items:flex-start;flex-direction:column}h1{font-size:24px}.sign{grid-template-columns:1fr}td,th{padding:7px;font-size:13px}}
+@media print{body{background:#fff;font-size:11pt}.top{display:none}main{max-width:none;margin:0;padding:0;box-shadow:none}h2{break-after:avoid}table{break-inside:avoid}.note{break-inside:avoid}@page{size:A4;margin:16mm}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">AKJ <span>WEB STUDIO</span></div><div class="actions"><a class="btn" href="index.html">← Back to website</a><button class="btn gold" onclick="window.print()">Print / Save as PDF</button></div></div>
+<main>
+<div class="eyebrow">AKJ WEB STUDIO</div>
+<h1>SAMPLE PROJECT HANDOVER DOCUMENT</h1>
+<p class="sub">Website ownership • Technology overview • Operations • Support</p>
+<table><tr><td>Project name</td><td>Sample Website Project</td><td>Handover date</td><td>[DD Month YYYY]</td></tr><tr><td>Client / business</td><td>[Client / Business Name]</td><td>Developer</td><td>AKJ Web Studio</td></tr><tr><td>Website URL</td><td>[https://example.com]</td><td>Project fee</td><td>[₹ Amount]</td></tr></table>
+<p><b>Purpose:</b> This sample demonstrates the information typically provided when a website project is handed over. Replace bracketed fields with approved project details before sharing it with a client.</p>
+<h2>1. Project overview</h2>
+<p>Summarize the website purpose, intended audience and the main services or products presented online.</p>
+<p><b>Project scope:</b> [Brief business and website description] • [Products / services / plans] • [Target audience or service area] • [Agreed project-specific requirements]</p>
+<h2>2. Website features delivered</h2>
+<table><tr><th>Website area</th><th>Delivered functionality</th></tr>
+<tr><td>Home page</td><td>Introduces the business and guides visitors to key information.</td></tr>
+<tr><td>Services / products</td><td>Displays agreed services, products, plans or packages.</td></tr>
+<tr><td>Contact / enquiry</td><td>Provides agreed contact methods or enquiry submission flow.</td></tr>
+<tr><td>Admin / owner panel</td><td>[Describe available content or order-management controls, if included.]</td></tr>
+<tr><td>Payments</td><td>[State whether online payment is integrated, excluded or awaiting provider setup.]</td></tr>
+<tr><td>Responsive design</td><td>Designed for supported desktop and mobile screen sizes.</td></tr></table>
+<p class="muted">Only list features that were actually delivered and tested. Clearly mark optional or pending features.</p>
+<h2>3. Technology and platform overview</h2>
+<table><tr><th>Platform</th><th>Purpose / project usage</th></tr>
+<tr><td>GitHub</td><td>Source-code repository and version history, where applicable.</td></tr>
+<tr><td>Hosting</td><td>[Platform name] — serves the website or backend application.</td></tr>
+<tr><td>Database / backend</td><td>[Platform name] — stores application data, if used.</td></tr>
+<tr><td>Payment provider</td><td>[Provider name] — processes online payments, if integrated.</td></tr>
+<tr><td>Domain</td><td>[Domain name] — public website address; state who handles renewal.</td></tr></table>
+<h2>4. Owner handover and daily operations</h2>
+<p>The authorized client representative should use the provided owner/admin access for supported business updates. Login details must be shared separately through a secure channel; passwords are not included in this document.</p>
+<p><b>Recommended routine:</b> 1. Sign in using credentials shared privately. 2. Review content, prices, availability and contact information. 3. Check incoming enquiries or orders. 4. Verify payment status with the provider before marking an order as paid. 5. Sign out after using a shared device.</p>
+<p><b>Account administration:</b> The client should retain control of domain, hosting, repository and third-party service accounts as agreed. Keep recovery details and billing information current.</p>
+<h2>5. Project payment record</h2>
+<p>Agreed project fee: [₹ Amount] • Amount received: [₹ Amount] • Outstanding balance: [₹ Amount / Nil] • Payment status: [Paid in Full / Partially Paid / Pending]</p>
+<p>This record applies only to the agreed project scope. Future features, redesigns, content updates, third-party subscriptions, renewals or separately agreed work may require additional charges.</p>
+<h2>6. Future support and maintenance</h2>
+<p><b>Technical contact:</b> AKJ Web Studio<br><b>Email:</b> akjwebstudio@gmail.com<br><b>Website:</b> https://amansundriyal02-tech.github.io/AKJ-Web-Studio/</p>
+<p>When reporting an issue, share the affected page or feature, what happened, the approximate time and a screenshot where possible.</p>
+<p><b>Support scope:</b> Support may include investigating errors in the delivered website and helping restore existing features where reasonably possible. New features, redesigns, integrations, content-entry work and major changes should be discussed and quoted separately. Resolution times depend on the issue and agreed support arrangement.</p>
+<h2>7. Important service limitations</h2>
+<p>The website may depend on external hosting, domain, database, email and payment services. Provider outages, account restrictions, policy changes, renewal charges or payment settlement delays may affect operations and are outside the direct control of the website code.</p>
+<div class="note"><b>SECURITY REMINDER</b> — Do not include passwords, OTPs, payment gateway secret keys, database service-role keys or hosting credentials in a handover document. Share access only with authorized people through a secure method.</div>
+<h2>8. Handover acknowledgement</h2>
+<p>The parties acknowledge receipt of the project handover information described in this document. Record exclusions, pending items or additional commitments separately in writing.</p>
+<div class="sign"><div><b>CLIENT / RECIPIENT</b><p>Name: ________________________</p><p>Signature: ____________________</p><p>Date: _________________________</p></div><div><b>DEVELOPER</b><p>AKJ Web Studio</p><p>Authorized signature: __________</p><p>Date: _________________________</p></div></div>
+<footer>Prepared by AKJ Web Studio • DISCIPLINE · INNOVATION · CODE</footer>
+</main>
+</body></html>
