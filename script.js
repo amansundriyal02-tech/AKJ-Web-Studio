@@ -51,3 +51,26 @@ document.querySelectorAll('[data-package]').forEach(link => {
     }
   });
 });
+
+
+// Premium scroll-reveal effects (content and existing interactions are unchanged)
+(function () {
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll(
+    '.hero-copy,.hero-art,.trust-strip,.section-heading,.service-card,.pricing-card,.maintenance-card,.project-card,.process-grid > div,.about-logo,.about-inner > div:last-child,.founder-photo-wrap,.founder-copy,.contact-copy,.enquiry-form,.faq-list details'
+  );
+  if (!revealTargets.length || reduceMotion || !('IntersectionObserver' in window)) return;
+  revealTargets.forEach((element, index) => {
+    element.setAttribute('data-reveal', index % 9 === 0 ? 'left' : (index % 9 === 1 ? 'right' : 'up'));
+  });
+  document.body.classList.add('motion-ready');
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  revealTargets.forEach(element => observer.observe(element));
+})();
