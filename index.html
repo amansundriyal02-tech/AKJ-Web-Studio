@@ -24,12 +24,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="akj-intro" id="akj-intro" aria-label="AKJ Web Studio introduction" aria-hidden="true">
-    <video class="akj-intro-video" id="akj-intro-video" autoplay muted playsinline preload="auto">
-      <source src="erasio_logo_material_assemble_d143d5dc.mp4" type="video/mp4">
-    </video>
-    <button class="akj-intro-skip" id="akj-intro-skip" type="button" aria-label="Skip introduction">Skip intro</button>
-  </div>
+>
 
   <div class="announcement"><span class="status-dot"></span> Available for select projects <span class="announce-sep">·</span> Working worldwide</div>
   <header class="site-header">
@@ -130,39 +125,6 @@
   <a class="floating-whatsapp" href="https://wa.me/918395063041?text=Hello%20AKJ%20Web%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with AKJ Web Studio on WhatsApp"><span class="whatsapp-symbol">✆</span><span>Chat on WhatsApp</span></a>
   <footer class="footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><img src="assets/png%20logo.png" alt="AKJ Web Studio logo"><span>AKJ <b>WEB STUDIO</b></span></a><p>Discipline · Innovation · Code</p><a class="footer-github" href="https://github.com/amansundriyal02-tech" target="_blank" rel="noopener">GitHub <span>↗</span></a><a class="footer-github" href="https://www.linkedin.com/in/aman-sundriyal-321a79340/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a><a class="footer-github" href="https://www.instagram.com/akjwebstudio/" target="_blank" rel="noopener noreferrer" aria-label="Follow AKJ Web Studio on Instagram">Instagram <span>↗</span></a><a class="footer-github" href="privacy.html">Privacy</a><a class="footer-github" href="terms.html">Terms</a><a class="footer-github" href="handover-sample.html">Sample Handover</a><a class="footer-github" href="admin.html" rel="nofollow">Owner Login</a><span>© <span id="year"></span> AKJ Web Studio. Built with purpose.</span></div></footer>
   <script src="script.js"></script>
-  <script>
-    (function () {
-      const overlay = document.getElementById('akj-intro');
-      const video = document.getElementById('akj-intro-video');
-      const skip = document.getElementById('akj-intro-skip');
-      if (!overlay || !video) return;
-      const alreadyPlayed = sessionStorage.getItem('akjIntroPlayed') === 'yes';
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function finishIntro() {
-        if (!overlay || overlay.classList.contains('is-leaving')) return;
-        overlay.classList.add('is-leaving');
-        document.body.classList.remove('akj-intro-active');
-        window.setTimeout(function () { overlay.remove(); }, 850);
-      }
-      if (alreadyPlayed || reducedMotion) {
-        overlay.remove();
-        return;
-      }
-      sessionStorage.setItem('akjIntroPlayed', 'yes');
-      document.body.classList.add('akj-intro-active');
-      video.addEventListener('ended', finishIntro, { once: true });
-      video.addEventListener('error', finishIntro, { once: true });
-      window.setTimeout(finishIntro, 5000); // Never keep the homepage hidden for the full video duration.
-      if (skip) skip.addEventListener('click', function () {
-        video.pause();
-        finishIntro();
-      });
-      const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === 'function') {
-        playAttempt.catch(finishIntro);
-      }
-    })();
-  </script>
 
   <script>
     (async function(){
