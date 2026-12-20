@@ -152,6 +152,7 @@
       document.body.classList.add('akj-intro-active');
       video.addEventListener('ended', finishIntro, { once: true });
       video.addEventListener('error', finishIntro, { once: true });
+      window.setTimeout(finishIntro, 5000); // Never keep the homepage hidden for the full video duration.
       if (skip) skip.addEventListener('click', function () {
         video.pause();
         finishIntro();
